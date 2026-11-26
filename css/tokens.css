@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Fresas con Crema · Tokens
+   Fuente: Figma «Fresas con Crema · Desktop» (1440 × 3728). Sin variables en
+   Figma: todos los valores se extrajeron de las capas y se verificaron con
+   muestras de color de la captura de referencia.
+   ========================================================================== */
+
+:root {
+  /* --- Paleta original ---------------------------------------------------- */
+  --fresa: #c93648;          /* titulares, botones, cinta, cierre */
+  --crema: #fff1d9;          /* fondo de página, texto sobre rojo */
+  --cacao: #754a3b;          /* texto corrido, menú, divisores */
+  --cacao-oscuro: #40251c;   /* texto del sello */
+  --rosa: #f5a4b5;           /* sección Esencia, fondo de «El clásico» */
+  --salvia: #76a77a;         /* sello «Puro antojo» (de sello.svg) */
+  --onda: #fcd6cc;           /* rosa de la onda sobre crema (onda al 35 %) */
+
+  /* --- Ajustes mínimos de accesibilidad (WCAG 2.2 AA) ----------------------
+     Mismo tono, solo más oscuro, y SOLO donde la combinación original no
+     llega al mínimo. Ver README · Decisiones de color.                       */
+  --cacao-sobre-rosa: #674134;   /* #754a3b −12 % → 4.56:1 sobre rosa (era 3.88) */
+  --fresa-sobre-rosa: #b93242;   /* #c93648 −8 %  → 3.02:1, texto grande (era 2.65) */
+  --fresa-texto-rosa: #8b2532;   /* #c93648 −31 % → 4.51:1, texto pequeño sobre rosa */
+  --fresa-sobre-onda: #b33040;   /* #c93648 −11 % → 4.58:1 sobre la onda (era 3.81) */
+
+  /* --- Tipografía ---------------------------------------------------------- */
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fvs-serif: 'SOFT' 0, 'WONK' 1;   /* ejes usados en Figma */
+  --fvs-sans: 'opsz' 14;
+
+  /* --- Unidad de diseño ----------------------------------------------------
+     1u = 1px a 1440 px de ancho. Por debajo escala en proporción, de modo
+     que la composición desktop se conserva intacta entre 1024 y 1440 px.
+     100cqw = ancho real del body (sin barra de scroll).                     */
+  --u: calc(min(100cqw, 1440px) / 1440);
+  --stage: 1440px;           /* ancho del frame de Figma */
+  --gutter: calc(64 * var(--u));   /* márgenes laterales */
+  --gap: calc(32 * var(--u));      /* separación de columnas (3 × 416) */
+
+  /* --- Formas y luz -------------------------------------------------------- */
+  --radio-tarjeta: 16px;
+  --sombra-producto: 10px 25px 25px rgb(117 74 59 / 0.16);
+
+  /* --- Opacidades de divisores (tal cual en Figma) ------------------------- */
+  --div-nav: 0.22;
+  --div-pasos: 0.25;
+  --div-sabores: 0.28;
+  --div-esencia: 0.3;
+
+  /* --- Movimiento (Emil Kowalski · animations.dev) ------------------------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);          /* ease-out-quint */
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); /* ease-in-out-cubic */
+  --dur-micro: 150ms;
+  --dur-ui: 220ms;
+}
+
+/* Disposición compacta (tablet y móvil): unidades propias. */
+@media (width < 1024px) {
+  :root {
+    --gutter: clamp(20px, 5.2vw, 40px);
+    --gap: clamp(20px, 4vw, 32px);
+  }
+}

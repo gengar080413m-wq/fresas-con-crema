@@ -1,0 +1,534 @@
+﻿/* ==========================================================================
+   Secciones · composición desktop (Figma 1440)
+   Cada valor sale de las capas de Figma; el comentario indica la capa.
+   Las cifras verticales son diferencias entre los «top» de Figma.
+   La adaptación a < 1024 px está en responsive.css.
+   ========================================================================== */
+
+/* --- 3:3 · Navegación (alto 112) ------------------------------------------ */
+.nav__inner {
+  display: flex;
+  align-items: flex-start;
+  height: calc(112 * var(--u));
+}
+.nav__inner::after {                       /* 3:21 · divisor, y = 110 */
+  content: "";
+  position: absolute;
+  left: var(--gutter); right: var(--gutter);
+  top: calc(110 * var(--u));
+  height: 1px;
+  background: var(--cacao);
+  opacity: var(--div-nav);
+}
+.logo {                                    /* 3:16 / 3:17 */
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(17 * var(--u));
+  color: var(--fresa);
+}
+.logo__l1 { font-weight: 900; font-size: calc(32 * var(--u)); line-height: calc(39 * var(--u)); }
+.logo__l2 {
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  line-height: calc(30 * var(--u));
+  margin-top: calc(-4 * var(--u));
+  margin-left: calc(2 * var(--u));
+}
+.nav__links {                              /* 3:18–3:20 · x = 539 / 678 / 850 */
+  position: absolute;
+  left: calc(539 * var(--u));
+  top: calc(47 * var(--u));
+  display: flex;
+  column-gap: calc(57 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: calc(20 * var(--u));
+}
+.nav__links a { transition: color var(--dur-micro) ease; }
+@media (hover: hover) and (pointer: fine) { .nav__links a:hover { color: var(--fresa); } }
+.btn--nav {                                /* 3:22 · x = 1184, y = 31 */
+  margin-left: auto;
+  margin-top: calc(31 * var(--u));
+}
+
+/* --- 3:4 · Hero (alto 878) ------------------------------------------------- */
+.hero { position: relative; overflow: clip; }
+.hero__onda {                              /* 3:26 · onda, y = 715, alto 163 */
+  position: absolute;
+  left: 0; bottom: calc(-0.5 * var(--u));
+  width: 100%;
+  height: calc(164 * var(--u));
+  max-width: none;
+}
+.hero__stage { height: calc(878 * var(--u)); }
+.hero__copy { position: relative; z-index: 2; padding-top: calc(47 * var(--u)); }
+
+.hero__eyebrow {                           /* 3:27 · x 67, y 47 */
+  margin-left: calc(3 * var(--u));
+  letter-spacing: 0.12em;                  /* 1.44px a 12px */
+  line-height: calc(16 * var(--u));
+}
+.hero__title {                             /* 3:28 · Fraunces Black 112/105, −5 % */
+  margin-top: calc(54 * var(--u));
+  margin-left: calc(-5 * var(--u));
+  width: calc(850 * var(--u));
+  color: var(--fresa);
+  font-weight: 900;
+  font-size: calc(112 * var(--u));
+  line-height: calc(105 * var(--u));
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.hero__title .line { display: block; overflow: clip; overflow-clip-margin: 0.25em; }
+.hero__title .line > span { display: inline-block; }
+
+.hero__lead {                              /* 3:29 · 20/29, x 67, y 574 */
+  margin-top: calc(37 * var(--u));
+  margin-left: calc(3 * var(--u));
+  max-width: calc(480 * var(--u));
+  font-size: max(16px, calc(20 * var(--u)));
+  line-height: calc(29 * var(--u));
+}
+.hero__actions {                           /* 3:30 + 3:32 · y 672 */
+  display: flex;
+  align-items: center;
+  gap: calc(33 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+
+/* Composición de producto: caja 646→1417 × 42→851 (771 × 809).
+   Los hijos se ubican en % de esa caja para escalar como un solo grupo. */
+.hero__art {
+  position: absolute;
+  left: calc(646 * var(--u));
+  top: calc(42 * var(--u));
+  width: calc(771 * var(--u));
+  aspect-ratio: 771 / 809;
+  container-type: inline-size;
+  z-index: 1;
+}
+.hero__art > * { position: absolute; margin: 0; }
+.hero__halo {                              /* 3:24 · 560×589, rot 8° */
+  left: 14.566%; top: 15.834%;
+  width: 72.633%; height: 72.806%;
+  max-width: none;
+  rotate: 8deg;
+}
+.hero__orbita {                            /* 3:25 · 521×598, rot 18° */
+  left: 10.358%; top: 17.906%;
+  width: 67.575%; height: 73.918%;
+  max-width: none;
+  rotate: 18deg;
+}
+.hero__producto {                          /* 3:11 · 660×752, sombra de Figma */
+  left: 14.397%; top: 0.494%;
+  width: 85.603%; height: 92.954%;
+}
+.hero__producto img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(10px 25px 12.5px rgb(117 74 59 / 0.16));
+}
+.hero__destello {                          /* 3:36 · ✦ 72px */
+  left: 14.137%; top: 3.337%;
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: 9.339cqw;
+  line-height: 1.236;
+}
+.sello {                                   /* 3:34 · Ø126 */
+  left: 76.394%; top: 0;
+  width: 16.342%;
+  aspect-ratio: 1;
+}
+.sello img { width: 100%; height: 100%; }
+.sello__texto {                            /* 3:35 · 16/23, rot −10° */
+  position: absolute;
+  left: 52.59%; top: 39.13%;
+  width: 76.19%;
+  translate: -50% -50%;
+  rotate: -10deg;
+  color: var(--cacao-oscuro);
+  font-weight: 700;
+  font-size: 2.075cqw;
+  line-height: 2.983cqw;
+  text-align: center;
+  text-transform: uppercase;
+}
+.hero__nota-producto {                     /* 3:37 · 10px Bold, x 1010, y 793 */
+  left: 47.211%; top: 92.831%;
+  width: 47.34%;
+  font-weight: 700;
+  font-size: max(9px, 1.297cqw);
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.hero__pie { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hero__pie > * { position: absolute; pointer-events: auto; }
+.hero__nota-imagen {                       /* 3:38 · 11px, x 66, y 825 */
+  left: calc(66 * var(--u));
+  top: calc(825 * var(--u));
+  font-size: max(10px, calc(11 * var(--u)));
+  line-height: 1.3;
+}
+.hero__scroll {                            /* 3:39 · 11px Bold, x 1165, y 824 */
+  --sp: 5;
+  left: calc(1165 * var(--u));
+  top: calc(824 * var(--u));
+  color: var(--fresa-sobre-onda);          /* ajuste WCAG: 3.81 → 4.58 */
+  font-weight: 700;
+  font-size: max(10px, calc(11 * var(--u)));
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* --- 3:5 · Cinta de marca (alto 82) ---------------------------------------- */
+.cinta {
+  position: relative;
+  height: calc(82 * var(--u));
+  overflow: hidden;
+  background: var(--fresa);
+  color: var(--crema);
+}
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  padding-top: calc(20 * var(--u));
+  transform: translateX(calc(-22 * var(--u)));   /* 3:40 · x = −22 */
+  font-weight: 600;
+  font-size: calc(30 * var(--u));
+  line-height: calc(37 * var(--u));
+  white-space: pre;
+}
+
+/* --- 3:6 · Exploración de sabores (alto 864) -------------------------------- */
+.sabores > .stage { min-height: calc(864 * var(--u)); padding-top: calc(66 * var(--u)); }
+.sabores__head { position: relative; }
+.sabores__eyebrow { line-height: calc(16 * var(--u)); }
+.sabores__title {                          /* 3:42 · 60px, −4 %, y 102 */
+  margin-top: calc(20 * var(--u));
+  margin-left: calc(-4 * var(--u));
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: calc(60 * var(--u));
+  line-height: calc(74 * var(--u));
+  letter-spacing: -0.04em;
+}
+.sabores__label {                          /* 3:44 · 11px Bold, y 208 */
+  margin-top: calc(32 * var(--u));
+  margin-left: calc(1 * var(--u));
+  font-weight: 700;
+  font-size: max(10px, calc(11 * var(--u)));
+  line-height: calc(14 * var(--u));
+  text-transform: uppercase;
+}
+.sabores__intro {                          /* 3:43 · 15/23, x 965, y 188 */
+  position: absolute;
+  left: calc(901 * var(--u));
+  top: calc(122 * var(--u));
+  width: calc(410 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: calc(23 * var(--u));
+}
+
+.sabores__lista {                          /* 3 × 416, separación 32, y 258 */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  margin-top: calc(36 * var(--u));
+}
+.sabor--chocolate { margin-top: calc(34 * var(--u)); }   /* escalonado: y 292 */
+
+.sabor__media {
+  position: relative;
+  aspect-ratio: 416 / 366;
+  overflow: hidden;
+  border-radius: var(--radio-tarjeta);
+}
+.sabor__media img { width: 100%; height: 100%; object-fit: cover; }
+.sabor__media--rosa { background: var(--rosa); }
+.sabor__media--rosa img { object-fit: contain; }
+
+.sabor__texto {
+  display: grid;
+  grid-template-columns: calc(369 * var(--u)) auto;
+  padding-bottom: calc(18 * var(--u));
+  border-bottom: 1px solid color-mix(in srgb, var(--fresa) 28%, transparent);
+  margin-top: calc(22 * var(--u));
+}
+.sabor__nombre {                           /* 31px SemiBold */
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: calc(31 * var(--u));
+  line-height: calc(38 * var(--u));
+}
+.sabor__indice {                           /* 12px Bold, +7 */
+  margin-top: calc(7 * var(--u));
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(11px, calc(12 * var(--u)));
+  line-height: calc(16 * var(--u));
+}
+.sabor__desc {                             /* 14px, +47 */
+  grid-column: 1 / -1;
+  margin-top: calc(9 * var(--u));
+  font-size: max(13px, calc(14 * var(--u)));
+  line-height: calc(18 * var(--u));
+}
+
+.sabores__pie {                            /* 3:57 · y 806 · 3:58 · x 1092, y 800 */
+  position: relative;
+  margin-top: calc(42 * var(--u));
+}
+.sabores__nota { font-size: max(10px, calc(11 * var(--u))); line-height: calc(14 * var(--u)); }
+.sabores__link {
+  --sp: 4;
+  position: absolute;
+  left: calc(1028 * var(--u));
+  top: calc(-6 * var(--u));
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(12px, calc(13 * var(--u)));
+  line-height: calc(17 * var(--u));
+}
+
+/* --- 3:7 · El placer de lo simple (alto 672, rosa) -------------------------- */
+.esencia { background: var(--rosa); }
+.esencia__stage {
+  display: grid;
+  grid-template-columns: calc(608 * var(--u)) 1fr;
+  column-gap: calc(88 * var(--u));
+  align-items: start;
+  min-height: calc(672 * var(--u));
+  padding-top: calc(52 * var(--u));
+}
+.esencia__media {                          /* 3:15 · 608×556, esquinas 160/16 */
+  position: relative;
+  aspect-ratio: 608 / 556;
+  overflow: hidden;
+  border-radius: calc(160 * var(--u)) calc(16 * var(--u));
+}
+.esencia__media img { width: 100%; height: 100%; object-fit: cover; }
+.esencia__etiqueta {                       /* 3:69 / 3:70 · píldora crema */
+  position: absolute;
+  left: calc(25 * var(--u));
+  top: calc(499 * var(--u));
+  width: calc(245 * var(--u));
+  height: calc(35 * var(--u));
+  padding: calc(11 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(17 * var(--u));
+  background: var(--crema);
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(9px, calc(10 * var(--u)));
+  line-height: calc(13 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.esencia__copy { padding-top: calc(23 * var(--u)); }
+.esencia__eyebrow { color: var(--fresa-texto-rosa); line-height: calc(16 * var(--u)); }   /* WCAG */
+.esencia__title {                          /* 3:60 · 66/72, −3 % */
+  margin-top: calc(27 * var(--u));
+  margin-left: calc(-6 * var(--u));
+  color: var(--fresa-sobre-rosa);          /* WCAG texto grande: 2.65 → 3.02 */
+  font-weight: 600;
+  font-size: calc(66 * var(--u));
+  line-height: calc(72 * var(--u));
+  letter-spacing: -0.03em;
+}
+.esencia__relato {                         /* 3:61 · 19/30 */
+  margin-top: calc(34 * var(--u));
+  max-width: calc(610 * var(--u));
+  color: var(--cacao-sobre-rosa);          /* WCAG: 3.88 → 4.56 */
+  font-size: max(16px, calc(19 * var(--u)));
+  line-height: calc(30 * var(--u));
+}
+.manifiesto {                              /* 3:62–3:68 */
+  margin-top: calc(34 * var(--u));
+  padding-top: calc(20 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--fresa) 30%, transparent);
+  max-width: calc(616 * var(--u));
+}
+.manifiesto li {
+  display: grid;
+  grid-template-columns: calc(46 * var(--u)) 1fr;
+  align-items: center;
+  min-height: calc(28 * var(--u));
+}
+.manifiesto li + li { margin-top: calc(18 * var(--u)); }
+.manifiesto__num {
+  color: var(--fresa-texto-rosa);
+  font-weight: 700;
+  font-size: max(11px, calc(12 * var(--u)));
+  line-height: calc(16 * var(--u));
+}
+.manifiesto__idea {                        /* 23px Italic → 24px: texto grande WCAG */
+  color: var(--fresa-sobre-rosa);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: calc(28 * var(--u));
+}
+
+/* --- 3:8 · Tu momento en tres pasos (alto 370) ------------------------------ */
+.pasos > .stage { min-height: calc(370 * var(--u)); padding-top: calc(64 * var(--u)); }
+.pasos__eyebrow { line-height: calc(16 * var(--u)); }
+.pasos__title {                            /* 3:72 · 46px */
+  margin-top: calc(19 * var(--u));
+  margin-left: calc(-2 * var(--u));
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: calc(46 * var(--u));
+  line-height: calc(57 * var(--u));
+}
+.pasos__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gap);
+  margin-top: calc(34 * var(--u));
+}
+.paso {
+  display: grid;
+  grid-template-columns: calc(43 * var(--u)) 1fr;
+  align-content: start;
+  padding-top: calc(17 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--cacao) 25%, transparent);
+}
+.paso__num {
+  grid-row: 1;
+  margin-top: calc(7 * var(--u));
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: calc(20 * var(--u));
+}
+.paso__nombre {
+  grid-row: 1;
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: calc(26 * var(--u));
+  line-height: calc(32 * var(--u));
+}
+.paso__detalle {
+  grid-column: 2;
+  margin-top: calc(15 * var(--u));
+  max-width: calc(350 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: calc(23 * var(--u));
+}
+
+/* --- 3:9 · Un antojo nos une (alto 466, fresa) ------------------------------ */
+.cierre { background: var(--fresa); color: var(--crema); }
+.cierre__stage { min-height: calc(466 * var(--u)); padding-top: calc(64 * var(--u)); }
+.cierre__eyebrow { position: relative; color: var(--crema); line-height: calc(16 * var(--u)); }
+.cierre__title {                           /* 3:86 · 84/89, −3 % */
+  position: relative;
+  margin-top: calc(31 * var(--u));
+  margin-left: calc(-4 * var(--u));
+  font-weight: 600;
+  font-size: calc(84 * var(--u));
+  line-height: calc(89 * var(--u));
+  letter-spacing: -0.03em;
+}
+.cierre__accion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(46 * var(--u));
+}
+.cierre__invitacion {                      /* 3:87 · 19px */
+  margin-left: calc(3 * var(--u));
+  font-size: max(16px, calc(19 * var(--u)));
+  line-height: calc(25 * var(--u));
+}
+.cierre__acento {                          /* 3:90 / 3:91 · Ø186 + ✦ 112 */
+  position: absolute;
+  right: var(--gutter);
+  top: calc(92 * var(--u));
+  width: calc(186 * var(--u));
+  aspect-ratio: 1;
+}
+.cierre__acento img { width: 100%; height: 100%; }
+.cierre__destello {
+  position: absolute;
+  left: calc(30 * var(--u));
+  top: calc(16 * var(--u));
+  color: var(--fresa);
+  font-weight: 600;
+  font-size: calc(112 * var(--u));
+  line-height: 1.232;
+}
+
+/* --- 3:10 · Footer (alto 284) ----------------------------------------------- */
+.footer__stage {
+  display: grid;
+  grid-template-columns: calc(734 * var(--u)) calc(285 * var(--u)) 1fr;
+  align-content: start;
+  min-height: calc(284 * var(--u));
+  padding-top: calc(43 * var(--u));
+}
+.footer__logo {                            /* 3:92 · Fraunces Black 57 */
+  margin-left: calc(-2 * var(--u));
+  color: var(--fresa);
+  font-weight: 900;
+  font-size: calc(57 * var(--u));
+  line-height: calc(70 * var(--u));
+  white-space: nowrap;
+}
+.footer__eslogan {
+  margin-top: calc(7 * var(--u));
+  margin-left: calc(1 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
+  line-height: calc(21 * var(--u));
+}
+.footer__col { padding-top: calc(19 * var(--u)); }
+.footer__titulo {
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(10px, calc(11 * var(--u)));
+  line-height: calc(14 * var(--u));
+  text-transform: uppercase;
+}
+.footer__col ul { margin-top: calc(16 * var(--u)); }
+.footer__col li {                         /* la altura de línea va en el li: un <a> inline no la impone */
+  font-size: max(13px, calc(15 * var(--u)));
+  line-height: calc(30 * var(--u));
+}
+.footer__col a { --sp: 2.25; transition: color var(--dur-micro) ease; }
+@media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: var(--fresa); } }
+.footer__base {                            /* 3:98 divisor y = 207 */
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: calc(674 * var(--u)) 1fr;
+  align-self: start;
+  margin-top: calc(55 * var(--u));
+  padding-top: calc(28 * var(--u));
+  border-top: 1px solid color-mix(in srgb, var(--cacao) 25%, transparent);
+  font-size: max(10px, calc(11 * var(--u)));
+  line-height: calc(14 * var(--u));
+}
+.footer__firma { color: var(--fresa); font-weight: 700; text-transform: uppercase; }
+.footer__nota { margin-top: calc(-1 * var(--u)); }
+
+/* --- Corte óptico fijo de Fraunces ------------------------------------------
+   Con opsz automático, al reducirse (1024 px, móvil) Fraunces cambia a su corte
+   de texto pequeño: más grueso y menos contrastado. Fijamos cada titular al opsz
+   de su tamaño en Figma para conservar el mismo dibujo en todos los anchos.
+   A 1440 px el resultado es idéntico al automático.                           */
+.logo__l1      { font-variation-settings: var(--fvs-serif), 'opsz' 32; }
+.logo__l2      { font-variation-settings: var(--fvs-serif), 'opsz' 24; }
+.hero__title   { font-variation-settings: var(--fvs-serif), 'opsz' 112; }
+.cinta__pista  { font-variation-settings: var(--fvs-serif), 'opsz' 30; }
+.sabores__title{ font-variation-settings: var(--fvs-serif), 'opsz' 60; }
+.sabor__nombre { font-variation-settings: var(--fvs-serif), 'opsz' 31; }
+.esencia__title{ font-variation-settings: var(--fvs-serif), 'opsz' 66; }
+.pasos__title  { font-variation-settings: var(--fvs-serif), 'opsz' 46; }
+.paso__nombre  { font-variation-settings: var(--fvs-serif), 'opsz' 26; }
+.cierre__title { font-variation-settings: var(--fvs-serif), 'opsz' 84; }
+.footer__logo  { font-variation-settings: var(--fvs-serif), 'opsz' 57; }
+
+/* Cortes de línea sin huérfanas cuando el texto fluye libremente */
+.sabores__title, .esencia__title, .pasos__title, .cierre__title,
+.sabor__nombre, .paso__nombre, .manifiesto__idea { text-wrap: balance; }
+.hero__lead, .sabores__intro, .esencia__relato, .paso__detalle { text-wrap: pretty; }

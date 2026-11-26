@@ -1,0 +1,16 @@
+{
+  "name": "fresas-con-crema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing de Fresas con Crema, construida desde el diseño de Figma (HTML, CSS, JS y GSAP).",
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/server.mjs",
+    "test": "playwright test",
+    "test:visual": "playwright test tests/visual.spec.js",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Adaptación responsive (propuesta, no existe en Figma)
+   ≥ 1440  · composición exacta, centrada (fondos a sangre)
+   1024–1439 · la misma composición escalada en proporción (unidad --u)
+   < 1024  · disposición compacta: misma identidad, flujo vertical
+   Principios: tipografía serif enorme, producto con halo/órbita/sello como
+   un solo bloque, escalonado editorial de tarjetas, esquinas asimétricas.
+   ========================================================================== */
+
+@media (width < 1024px) {
+
+  /* --- Navegación: logo + botón; enlaces en una segunda fila ------------- */
+  .nav__inner {
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+  .nav__inner::after { top: auto; bottom: 0; }
+  .logo { padding-top: 0; }
+  .logo__l1 { font-size: 26px; line-height: 1.15; }
+  .logo__l2 { font-size: 19px; line-height: 1.1; margin-top: -2px; margin-left: 2px; }
+  .btn--nav { margin-top: 0; width: auto; height: 44px; padding-inline: 20px 18px; font-size: 14px; }
+  .nav__links {
+    position: static;
+    order: 3;
+    width: 100%;
+    margin-top: 12px;
+    column-gap: 22px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .nav__links a { padding-block: 12px; margin-block: -12px; }   /* área táctil 44px */
+
+  /* --- Hero ------------------------------------------------------------ */
+  .hero__stage { height: auto; padding-bottom: 28px; }
+  .hero__copy { padding-top: 28px; }
+  .hero__eyebrow { margin-left: 0; font-size: 11px; line-height: 16px; }
+  .hero__title {
+    margin-top: 20px;
+    margin-left: -0.04em;
+    width: auto;
+    /* La línea más ancha («MOMENTOS,») mide 6.0–6.3 em (el eje opsz de Fraunces
+       ensancha las letras a menor tamaño): con 6.6 llena el ancho sin cortarse. */
+    font-size: min(112px, calc((100cqw - 2 * var(--gutter)) / 6.6));
+    line-height: 0.94;
+  }
+  .hero__lead { margin-top: 20px; margin-left: 0; max-width: 32ch; font-size: 17px; line-height: 1.55; }
+  .hero__actions { flex-wrap: wrap; gap: 16px 28px; margin-top: 26px; }
+  .btn--hero { width: auto; height: 54px; padding-inline: 24px 22px; font-size: 15px; }
+  .link-underline { position: relative; font-size: 15px; line-height: 20px; padding-bottom: 5px; }
+  .link-underline::before { content: ""; position: absolute; inset: -12px -8px; }   /* área táctil */
+
+  .hero__art {
+    position: relative;
+    left: auto; top: auto;
+    width: min(100% + var(--gutter) * 0.6, 620px);
+    margin: 22px calc(var(--gutter) * -0.6) 0 auto;
+  }
+  .sello__texto { font-size: max(9px, 2.075cqw); line-height: 1.3; }
+  .hero__nota-producto { left: auto; right: 3%; width: auto; white-space: nowrap; text-align: right; }
+
+  .hero__pie {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 14px;
+  }
+  .hero__pie > * { position: static; }
+  .hero__scroll { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero__onda { height: clamp(96px, 22vw, 164px); }
+
+  /* --- Cinta ----------------------------------------------------------- */
+  .cinta { display: flex; align-items: center; height: clamp(54px, 8vw, 82px); }
+  .cinta__pista { padding-top: 0; font-size: clamp(20px, 3.9vw, 30px); line-height: 1.2; }
+
+  /* --- Sabores ---------------------------------------------------------- */
+  .sabores > .stage { min-height: 0; padding-top: 56px; padding-bottom: 64px; }
+  .sabores__head { display: flex; flex-direction: column; }
+  /* Mismo interlineado fijo que los demás antetítulos: en desktop es
+     calc(16 * var(--u)) y, como --u se encoge, colapsaba a 4–8 px. */
+  .sabores__eyebrow { line-height: 16px; }
+  .sabores__title {
+    margin-top: 14px;
+    margin-left: -0.03em;
+    font-size: clamp(38px, 8.4vw, 60px);
+    line-height: 1.12;
+  }
+  .sabores__intro {
+    order: 3;
+    position: static;
+    width: auto;
+    max-width: 36ch;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .sabores__label { order: 4; margin-top: 26px; margin-left: 0; font-size: 11px; line-height: 14px; }
+
+  /* Zigzag editorial: eco del escalonado desktop (la 2.ª tarjeta va desplazada) */
+  .sabores__lista { grid-template-columns: 1fr; row-gap: 44px; margin-top: 18px; }
+  .sabor { width: min(88%, 520px); }
+  .sabor--chocolate { justify-self: end; margin-top: 0; }
+  .sabor__texto { grid-template-columns: 1fr auto; column-gap: 12px; margin-top: 16px; padding-bottom: 16px; }
+  .sabor__nombre { font-size: clamp(26px, 5.6vw, 31px); line-height: 1.2; }
+  .sabor__indice { margin-top: 6px; font-size: 12px; line-height: 16px; }
+  .sabor__desc { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+
+  .sabores__pie { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 44px; }
+  .sabores__nota { font-size: 11px; line-height: 1.45; }
+  .sabores__link { position: static; display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; line-height: 17px; }
+
+  /* --- Esencia ---------------------------------------------------------- */
+  .esencia__stage {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .esencia__media {
+    max-width: 640px;
+    /* mismas esquinas 160/16 de Figma, en proporción al tamaño de la foto */
+    border-radius: 26.3% 2.63% / 28.8% 2.88%;
+  }
+  .esencia__etiqueta {
+    left: 4.1%; top: auto; bottom: 3.96%;
+    width: auto; height: auto;
+    padding: 9px 16px;
+    border-radius: 17px;
+    font-size: 10px;
+    line-height: 13px;
+  }
+  .esencia__copy { padding-top: 0; }
+  .esencia__eyebrow { font-size: 11px; line-height: 16px; }
+  .esencia__title { margin-top: 16px; margin-left: -0.03em; font-size: clamp(40px, 9vw, 66px); line-height: 1.09; }
+  .esencia__relato { margin-top: 20px; max-width: 46ch; font-size: 17px; line-height: 1.6; }
+  .manifiesto { margin-top: 28px; padding-top: 18px; max-width: none; }
+  .manifiesto li { grid-template-columns: 38px 1fr; min-height: 0; }
+  .manifiesto li + li { margin-top: 14px; }
+  .manifiesto__num { font-size: 12px; line-height: 16px; }
+  .manifiesto__idea { line-height: 1.25; }        /* 24px: conserva el estatus de texto grande */
+
+  /* --- Pasos ------------------------------------------------------------ */
+  .pasos > .stage { min-height: 0; padding-top: 56px; padding-bottom: 56px; }
+  .pasos__eyebrow { font-size: 11px; line-height: 16px; }
+  .pasos__title { margin-top: 14px; margin-left: -0.02em; font-size: clamp(32px, 6.8vw, 46px); line-height: 1.2; }
+  .pasos__lista { grid-template-columns: 1fr; margin-top: 28px; }
+  .paso { grid-template-columns: 40px 1fr; padding-top: 17px; padding-bottom: 26px; }
+  .paso__num { margin-top: 5px; font-size: 15px; line-height: 20px; }
+  .paso__nombre { font-size: clamp(22px, 5vw, 26px); line-height: 1.25; }
+  .paso__detalle { margin-top: 8px; max-width: 40ch; font-size: 15px; line-height: 23px; }
+
+  /* --- Cierre ----------------------------------------------------------- */
+  .cierre__stage {
+    --a: clamp(96px, 22vw, 186px);
+    display: grid;
+    grid-template-columns: 1fr var(--a);
+    column-gap: 16px;
+    align-items: center;
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .cierre__acento { position: relative; grid-column: 2; grid-row: 1; right: auto; top: auto; width: var(--a); }
+  .cierre__destello { left: calc(var(--a) * 0.161); top: calc(var(--a) * 0.086); font-size: calc(var(--a) * 0.602); }
+  .cierre__eyebrow { grid-column: 1; grid-row: 1; font-size: 11px; line-height: 16px; }
+  .cierre__title { grid-column: 1 / -1; margin-top: 22px; margin-left: -0.03em; font-size: clamp(42px, 9.6vw, 84px); line-height: 1.06; }
+  .cierre__accion { grid-column: 1 / -1; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 28px; }
+  .cierre__invitacion { margin-left: 0; font-size: 17px; line-height: 1.45; }
+  .btn--cierre { width: auto; height: 56px; padding-inline: 28px 26px; font-size: 16px; }
+
+  /* --- Footer ----------------------------------------------------------- */
+  .footer__stage {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gap);
+    row-gap: 32px;
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 28px;
+  }
+  .footer__marca { grid-column: 1 / -1; }
+  .footer__logo { margin-left: -0.02em; font-size: min(57px, calc((100cqw - 2 * var(--gutter)) / 8.9)); line-height: 1.2; }
+  .footer__eslogan { margin-top: 6px; margin-left: 0; font-size: 15px; line-height: 1.4; }
+  .footer__col { padding-top: 0; }
+  .footer__titulo { font-size: 11px; line-height: 14px; }
+  .footer__col ul { margin-top: 8px; }
+  .footer__col li { font-size: 15px; line-height: 1.4; }
+  .footer__col a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__base { grid-template-columns: 1fr; row-gap: 8px; margin-top: 0; padding-top: 20px; font-size: 11px; line-height: 1.45; }
+}
+
+/* Tablet: un poco más de aire en tarjetas y composición */
+@media (600px <= width < 1024px) {
+  .sabor { width: min(72%, 560px); }
+  .hero__art { margin-right: auto; margin-left: auto; width: min(86%, 620px); }
+}

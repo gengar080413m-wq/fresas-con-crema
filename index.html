@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresas con Crema · Dulces momentos, fresas deliciosas</title>
+  <meta name="description" content="Fresas, crema y una buena excusa para hacer una pausa.">
+  <meta name="theme-color" content="#fff1d9">
+  <!-- Favicon pendiente: el diseño no incluye uno. -->
+  <link rel="icon" href="data:,">
+
+  <!-- Animación con respaldo: el hero solo se oculta mientras se espera a GSAP
+       («anim-pending»). Si GSAP no empezó en 1.2 s, el temporizador lo muestra
+       todo («anim-off») y la entrada se omite. ?static lo desactiva (pruebas). -->
+  <script>
+    (function (root) {
+      if (/[?&]static\b/.test(location.search)) return;
+      root.classList.add('js', 'anim-pending');
+      window.__fccAnimTimeout = setTimeout(function () {
+        root.classList.remove('anim-pending');
+        root.classList.add('anim-off');
+      }, 1200);
+    })(document.documentElement);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap">
+  <link rel="preload" as="image" href="assets/img/vaso-fresas-crema.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- 3:3 · Navegación -->
+  <header class="nav" data-node="3:3">
+    <div class="stage nav__inner">
+      <a class="logo serif" href="#contenido" aria-label="Fresas con Crema, inicio">
+        <span class="logo__l1">fresas</span>
+        <span class="logo__l2">con crema</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#sabores">Los sabores</a>
+        <a href="#esencia">Nuestra esencia</a>
+        <a href="#pedidos">Cómo pedir</a>
+      </nav>
+      <a class="btn btn--fresa btn--nav" href="#" data-link="contacto">
+        <span class="btn__label">Hablemos</span><span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 3:4 · Hero · Dulces momentos -->
+    <section class="hero" aria-labelledby="hero-titulo" data-node="3:4">
+      <img class="hero__onda" src="assets/svg/onda-crema.svg" alt="" width="1441" height="164">
+      <div class="stage hero__stage">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow" data-enter>Un antojo que se disfruta sin prisa</p>
+          <h1 class="hero__title serif" id="hero-titulo" data-enter>
+            <span class="line"><span>Dulces</span></span>
+            <span class="line"><span>momentos,</span></span>
+            <span class="line"><span>fresas</span></span>
+            <span class="line"><span>deliciosas.</span></span>
+          </h1>
+          <p class="hero__lead" data-enter>Fresas, crema y una buena excusa <br class="br-desktop">para hacer una pausa.</p>
+          <div class="hero__actions" data-enter>
+            <a class="btn btn--fresa btn--hero" href="#" data-link="productos">
+              <span class="btn__label">Descubrir productos</span><span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-underline" href="#" data-link="pedido">
+              <span>Hacer un pedido</span><span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__art">
+          <img class="hero__halo" src="assets/svg/halo-rosa.svg" alt="" width="560" height="589">
+          <img class="hero__orbita" src="assets/svg/orbita.svg" alt="" width="521" height="598">
+          <picture class="hero__producto">
+            <source srcset="assets/img/vaso-fresas-crema.webp" type="image/webp">
+            <img src="assets/img/vaso-fresas-crema.png" width="1024" height="1280"
+                 alt="Vaso de fresas con crema en capas, coronado con crema batida y dos fresas."
+                 fetchpriority="high" decoding="async">
+          </picture>
+          <span class="hero__destello serif" aria-hidden="true">✦</span>
+          <div class="sello" aria-hidden="true">
+            <img src="assets/svg/sello.svg" alt="" width="126" height="126">
+            <span class="sello__texto">Puro<br>antojo</span>
+          </div>
+          <p class="hero__nota-producto">Fresa + crema · La pareja perfecta.</p>
+        </div>
+
+        <div class="hero__pie">
+          <p class="hero__nota-imagen">Imagen conceptual · Referencia de dirección de arte</p>
+          <a class="hero__scroll" href="#sabores">
+            <span>Sigue el antojo</span><span class="btn__arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3:5 · Cinta de marca -->
+    <div class="cinta on-dark" data-node="3:5">
+      <p class="sr-only">Fresas con crema. El lado dulce de la vida.</p>
+      <!-- Texto y espaciado literales de Figma (5 espacios a cada lado del •) -->
+      <div class="cinta__pista serif" aria-hidden="true">
+        <span class="cinta__grupo">FRESAS CON CREMA     •     EL LADO DULCE DE LA VIDA     •     </span><span class="cinta__grupo">FRESAS CON CREMA     •     EL LADO DULCE DE LA VIDA     •     </span><span class="cinta__grupo">FRESAS CON CREMA     •     EL LADO DULCE DE LA VIDA     •     </span>
+      </div>
+      <!-- WCAG 2.2.2: control para pausar el movimiento. Lo activa js/main.js. -->
+      <button class="cinta__control" type="button" aria-label="Pausar la cinta" hidden>
+        <svg class="cinta__icono cinta__icono--pausa" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg>
+        <svg class="cinta__icono cinta__icono--play" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"/></svg>
+      </button>
+    </div>
+
+    <!-- 3:6 · Exploración de sabores -->
+    <section class="sabores" id="sabores" aria-labelledby="sabores-titulo" data-node="3:6">
+      <div class="stage">
+        <header class="sabores__head">
+          <p class="eyebrow sabores__eyebrow" data-reveal>01 / El universo del antojo</p>
+          <h2 class="sabores__title serif" id="sabores-titulo" data-reveal>Amor a primera cucharada.</h2>
+          <p class="sabores__label" data-reveal>La colección más dulce</p>
+          <p class="sabores__intro" data-reveal>Tres inspiraciones para dejarte llevar. <br class="br-desktop">¿Cuál se parece más a tu antojo?</p>
+        </header>
+
+        <ol class="sabores__lista">
+          <li class="sabor sabor--clasico" data-reveal-card>
+            <figure class="sabor__media sabor__media--rosa">
+              <picture>
+                <source srcset="assets/img/vaso-fresas-crema.webp" type="image/webp">
+                <img src="assets/img/vaso-fresas-crema.png" width="1024" height="1280" loading="lazy" decoding="async"
+                     alt="Vaso de fresas con crema en capas sobre fondo rosa.">
+              </picture>
+            </figure>
+            <div class="sabor__texto">
+              <h3 class="sabor__nombre serif">El clásico</h3>
+              <span class="sabor__indice" aria-hidden="true">01</span>
+              <p class="sabor__desc">Fresas + crema. Así de irresistible.</p>
+            </div>
+          </li>
+          <li class="sabor sabor--chocolate" data-reveal-card>
+            <figure class="sabor__media">
+              <picture>
+                <source srcset="assets/img/vaso-chocolate.webp" type="image/webp">
+                <img src="assets/img/vaso-chocolate.png" width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="Vaso de fresas con crema con salsa y virutas de chocolate.">
+              </picture>
+            </figure>
+            <div class="sabor__texto">
+              <h3 class="sabor__nombre serif">Un giro de chocolate</h3>
+              <span class="sabor__indice" aria-hidden="true">02</span>
+              <p class="sabor__desc">El lado más intenso de un dulce momento.</p>
+            </div>
+          </li>
+          <li class="sabor sabor--fresa" data-reveal-card>
+            <figure class="sabor__media">
+              <picture>
+                <source srcset="assets/img/fresas-crema-cuchara.webp" type="image/webp">
+                <img src="assets/img/fresas-crema-cuchara.png" width="1024" height="1024" loading="lazy" decoding="async"
+                     alt="Fresas frescas sobre remolinos de crema, con una cuchara.">
+              </picture>
+            </figure>
+            <div class="sabor__texto">
+              <h3 class="sabor__nombre serif">Pura fresa</h3>
+              <span class="sabor__indice" aria-hidden="true">03</span>
+              <p class="sabor__desc">La fruta como protagonista. Sin distracciones.</p>
+            </div>
+          </li>
+        </ol>
+
+        <footer class="sabores__pie">
+          <p class="sabores__nota">Selección conceptual de sabores e imágenes de referencia. Oferta por confirmar con la marca.</p>
+          <a class="sabores__link" href="#" data-link="sabores-disponibles">
+            <span>Consultar sabores disponibles</span><span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 3:7 · El placer de lo simple -->
+    <section class="esencia" id="esencia" aria-labelledby="esencia-titulo" data-node="3:7">
+      <div class="stage esencia__stage">
+        <figure class="esencia__media" data-reveal>
+          <picture>
+            <source srcset="assets/img/fresas-crema-cuchara.webp" type="image/webp">
+            <img src="assets/img/fresas-crema-cuchara.png" width="1024" height="1024" loading="lazy" decoding="async"
+                 alt="Fresas cortadas sobre remolinos de crema y una cuchara con crema.">
+          </picture>
+          <figcaption class="esencia__etiqueta">Fresa, crema y nada más.</figcaption>
+        </figure>
+        <div class="esencia__copy">
+          <p class="eyebrow esencia__eyebrow" data-reveal>02 / Nuestra esencia</p>
+          <h2 class="esencia__title serif" id="esencia-titulo" data-reveal>Pocas cosas. <br class="br-desktop">Mucho antojo.</h2>
+          <p class="esencia__relato" data-reveal>Hay combinaciones que no necesitan explicación. <br class="br-desktop">La frescura de la fresa, la suavidad de la crema <br class="br-desktop">y ese primer bocado que hace parar el mundo.</p>
+          <ol class="manifiesto" data-reveal>
+            <li><span class="manifiesto__num" aria-hidden="true">01</span><span class="manifiesto__idea serif">El encanto está en lo simple.</span></li>
+            <li><span class="manifiesto__num" aria-hidden="true">02</span><span class="manifiesto__idea serif">El placer, en cada cucharada.</span></li>
+            <li><span class="manifiesto__num" aria-hidden="true">03</span><span class="manifiesto__idea serif">El mejor momento es el tuyo.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3:8 · Tu momento en tres pasos -->
+    <section class="pasos" id="pedidos" aria-labelledby="pasos-titulo" data-node="3:8">
+      <div class="stage">
+        <p class="eyebrow pasos__eyebrow" data-reveal>03 / Del antojo al primer bocado</p>
+        <h2 class="pasos__title serif" id="pasos-titulo" data-reveal>Tu momento, a tu manera.</h2>
+        <ol class="pasos__lista">
+          <li class="paso" data-reveal-card>
+            <span class="paso__num" aria-hidden="true">01</span>
+            <h3 class="paso__nombre serif">Encuentra tu favorito</h3>
+            <p class="paso__detalle">Explora las combinaciones y déjate tentar.</p>
+          </li>
+          <li class="paso" data-reveal-card>
+            <span class="paso__num" aria-hidden="true">02</span>
+            <h3 class="paso__nombre serif">Cuéntanos tu antojo</h3>
+            <p class="paso__detalle">Consulta sabores y opciones para tu pedido.</p>
+          </li>
+          <li class="paso" data-reveal-card>
+            <span class="paso__num" aria-hidden="true">03</span>
+            <h3 class="paso__nombre serif">Hazle espacio a lo dulce</h3>
+            <p class="paso__detalle">Elige cómo quieres disfrutar tu momento.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3:9 · Un antojo nos une -->
+    <section class="cierre on-dark" aria-labelledby="cierre-titulo" data-node="3:9">
+      <div class="stage cierre__stage">
+        <div class="cierre__acento" aria-hidden="true">
+          <img src="assets/svg/acento-cierre.svg" alt="" width="186" height="186">
+          <span class="cierre__destello serif">✦</span>
+        </div>
+        <p class="eyebrow cierre__eyebrow" data-reveal>Si llegaste hasta aquí, ya se te antojó.</p>
+        <h2 class="cierre__title serif" id="cierre-titulo" data-reveal>Hay un dulce momento <br class="br-desktop">esperándote.</h2>
+        <div class="cierre__accion">
+          <p class="cierre__invitacion" data-reveal>Hablemos de tu próximo antojo.</p>
+          <a class="btn btn--crema btn--cierre" href="#" data-link="pedido" data-reveal>
+            <span class="btn__label">Hacer un pedido</span><span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3:10 · Footer -->
+  <footer class="footer" data-node="3:10">
+    <div class="stage footer__stage">
+      <div class="footer__marca">
+        <p class="footer__logo serif">fresas con crema</p>
+        <p class="footer__eslogan">Dulces momentos, fresas deliciosas.</p>
+      </div>
+      <nav class="footer__col footer__col--explora" aria-labelledby="f-explora">
+        <h2 class="footer__titulo" id="f-explora">Explora</h2>
+        <ul>
+          <li><a href="#sabores">Los sabores</a></li>
+          <li><a href="#esencia">Nuestra esencia</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col footer__col--contacto" aria-labelledby="f-conversemos">
+        <h2 class="footer__titulo" id="f-conversemos">Conversemos</h2>
+        <ul>
+          <li><a href="#" data-link="pedido"><span>Hacer un pedido</span><span class="btn__arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#" data-link="contacto"><span>Contacto</span><span class="btn__arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <div class="footer__base">
+        <p class="footer__firma">Fresas con crema</p>
+        <p class="footer__nota">Concepto visual · Imágenes de referencia, no fotografías del negocio.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/links.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="vendor/gsap/3.15.1/gsap.min.js" defer></script>
+  <script src="vendor/gsap/3.15.1/ScrollTrigger.min.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

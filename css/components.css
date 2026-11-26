@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Componentes: botones píldora, flechas, enlaces subrayados
+   Medidas de Figma en unidades --u (1u = 1px a 1440).
+   ========================================================================== */
+
+/* Flecha separada por N espacios, como en Figma.
+   Ancho del espacio medido: DM Sans Bold 0.24em · Regular 0.27em. */
+.btn__arrow {
+  display: inline-block;
+  margin-left: calc(var(--sp, 3) * 0.24em);
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.btn {
+  --alto: 50;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--alto) * var(--u));
+  min-height: 44px;                 /* objetivo táctil mínimo */
+  padding-inline: calc(var(--pl, 30) * var(--u)) calc(24 * var(--u));
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease,
+    transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn--fresa { background: var(--fresa); color: var(--crema); }
+.btn--crema { background: var(--crema); color: var(--cacao); }
+
+/* Tamaños exactos de Figma */
+.btn--nav  { --alto: 50; --pl: 30; --sp: 3; width: calc(192 * var(--u)); min-width: max-content; }
+.btn--hero { --alto: 58; --pl: 25; --sp: 4; width: calc(253 * var(--u)); min-width: max-content; }
+.btn--cierre {
+  --alto: 64; --pl: 32; --sp: 7;
+  width: calc(294 * var(--u)); min-width: max-content;
+  font-size: max(15px, calc(17 * var(--u)));
+}
+
+/* Enlace con subrayado (Hero · «Hacer un pedido») */
+.link-underline {
+  --sp: 3;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: calc(5 * var(--u));
+  border-bottom: 1px solid currentColor;
+  color: var(--fresa);
+  font-weight: 700;
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: calc(20 * var(--u));
+  transition: color var(--dur-micro) ease;
+}
+
+/* Hover solo con puntero fino (en táctil el tap dispararía el hover) */
+@media (hover: hover) and (pointer: fine) {
+  .btn--fresa:hover { background: #b32f40; }
+  .btn--crema:hover { background: #ffffff; }
+  a:hover > .btn__arrow { transform: translate(2px, -2px); }
+  a[href^="#"]:not([href="#"]):hover > .btn__arrow { transform: translateY(2px); }
+  .link-underline:hover { color: #a82a3a; }
+}
+
+/* Placeholders: misma apariencia, cursor neutro */
+a[aria-disabled="true"] { cursor: default; }

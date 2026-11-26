@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Movimiento · CSS (bucles y estados iniciales)
+   Las secuencias viven en js/animations.js (GSAP). Criterios de Emil Kowalski:
+   solo transform/opacity, ease-out en entradas, linear solo en la marquesina,
+   y todo se desactiva con prefers-reduced-motion.
+   ========================================================================== */
+
+/* Estado inicial: SOLO el hero y SOLO mientras se espera a GSAP.
+   - «anim-pending» lo pone el <head> y dura como máximo 1.2 s: si GSAP no
+     arrancó, el temporizador la quita y todo se ve (ver index.html).
+   - El resto de la página nunca se oculta desde CSS: GSAP oculta cada bloque
+     justo antes de animarlo, y solo si todavía está fuera de la pantalla.
+   - Sin JS, con ?static o con reduced motion, nada se oculta. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-pending [data-enter],
+  .anim-pending .hero__art > * { visibility: hidden; }
+}
+
+/* Marquesina de la cinta: bucle continuo y lineal (velocidad constante).
+   La pista contiene 3 grupos idénticos: se desplaza exactamente uno. */
+.cinta__pista { margin-left: calc(-22 * var(--u)); transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinta__pista { animation: cinta 38s linear infinite; }
+  .cinta:hover .cinta__pista,
+  .cinta.is-paused .cinta__pista { animation-play-state: paused; }
+}
+@keyframes cinta {
+  to { transform: translateX(calc(-100% / 3)); }
+}
+
+/* Control de pausa (WCAG 2.2.2 · Pausar, detener, ocultar).
+   Discreto: círculo con contorno crema, como el resto de la identidad.
+   Un degradado del mismo rojo separa el botón del texto que pasa por detrás. */
+.cinta__control {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--crema) 55%, transparent);
+  border-radius: 50%;
+  background: var(--fresa);
+  color: var(--crema);
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+}
+/* Fundido del mismo rojo en el extremo derecho: el texto «se va» bajo el
+   botón en lugar de asomar por ambos lados. Solo si el botón está activo. */
+@media (prefers-reduced-motion: no-preference) {
+  .cinta:has(.cinta__control:not([hidden]))::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: calc(var(--gutter) + 30px + 72px);
+    background: linear-gradient(to right, transparent, var(--fresa) 62%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+.cinta__control[hidden] { display: none; }
+.cinta__control::after {                        /* área táctil de 44 px */
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.cinta__icono { width: 12px; height: 12px; fill: currentColor; }
+.cinta__icono--play,
+.cinta.is-paused .cinta__icono--pausa { display: none; }
+.cinta.is-paused .cinta__icono--play { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .cinta__control:hover { border-color: var(--crema); background: color-mix(in srgb, var(--crema) 14%, var(--fresa)); }
+}
+/* Sin movimiento no hay nada que pausar */
+@media (prefers-reduced-motion: reduce) {
+  .cinta__control { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cinta__pista { animation: none; }
+  .btn, .btn__arrow, .link-underline, .nav__links a, .footer__col a { transition: none; }
+  .btn:active { transform: none; }
+}

@@ -1,0 +1,32 @@
+# Dependencias (se reinstalan con: npm install)
+node_modules/
+
+# Resultados generados por Playwright y tools/compare.mjs
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Skills instaladas con «npx skills» (Taste Skill, 35 MB): se reinstalan
+# desde skills-lock.json. La carpeta sigue en el disco y funcionando.
+.agents/
+
+# Ajustes personales de Claude Code (los compartidos sí se guardan)
+.claude/settings.local.json
+
+# Secretos y configuración local
+.env
+.env.*
+
+# Registros
+*.log
+npm-debug.log*
+
+# Archivos del sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# NO se excluyen: assets/ (fotos y SVG), vendor/gsap/, reference/, fuentes.
