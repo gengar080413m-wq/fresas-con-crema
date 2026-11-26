@@ -53,6 +53,9 @@
   --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); /* ease-in-out-cubic */
   --dur-micro: 150ms;
   --dur-ui: 220ms;
+  /* Entrada del hero (Taste · motion.md): una sola curva sin rebote.
+     En GSAP su equivalente es 'power4.out' (quintic ease-out). */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Disposición compacta (tablet y móvil): unidades propias. */

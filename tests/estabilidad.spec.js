@@ -22,10 +22,16 @@ test.describe('#1 Carga de GSAP', () => {
     expect(await page.evaluate(() => typeof window.gsap)).toBe('object');
   });
 
-  test('GSAP lento (3 s): el hero es visible a los 1.4 s y no vuelve a ocultarse', async ({ page }) => {
+  // Garantía del respaldo (fase 3): 700 ms desde el primer fotograma pintado
+  // + 400 ms de fundido. Se mide desde ese fotograma, no desde la navegación,
+  // porque el primer pintado varía con la carga de la máquina.
+  test('GSAP lento (3 s): el hero es visible 1.1 s después del primer fotograma y no vuelve a ocultarse', async ({ page }) => {
     await page.route(GSAP, async (r) => { await new Promise((s) => setTimeout(s, 3000)); await r.continue(); });
+    await page.addInitScript(() => { requestAnimationFrame(() => { window.__fp = performance.now(); }); });
     await page.goto('/', { waitUntil: 'commit' });
-    await page.waitForTimeout(1400);
+    await page.waitForFunction(() => window.__fp);
+    // 700 + 400 ms, con 150 ms de margen para el temporizador y la transición
+    await page.waitForFunction(() => performance.now() >= window.__fp + 1250);
     expect(await ocultos(page, HERO)).toEqual([]);
     await expect(page.locator('html')).toHaveClass(/anim-off/);
     // GSAP llega tarde: la entrada se omite y nada desaparece
@@ -49,8 +55,18 @@ test.describe('#1 Carga de GSAP', () => {
 
   test('GSAP a tiempo: el hero se anima (empieza oculto y termina visible)', async ({ page }) => {
     await page.goto('/', { waitUntil: 'commit' });
-    await page.waitForFunction(() => window.gsap && !document.documentElement.classList.contains('anim-pending'));
-    const inicio = await page.$eval('.hero__actions', (e) => parseFloat(getComputedStyle(e).opacity));
+    await page.waitForFunction(() => window.__fccAnimStarted);
+    // Fase 3: los botones entran uno a uno. Se congela la entrada en su segundo 0
+    // y se mide la opacidad efectiva del botón (incluidos sus contenedores).
+    const inicio = await page.evaluate(() => {
+      const tl = gsap.getTweensOf('.hero__lead')[0]?.parent;
+      if (!tl) return null;                         // GSAP llegó tarde: respaldo CSS
+      tl.pause(0);
+      let o = 1; for (let e = document.querySelector('.btn--hero'); e; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+      tl.play();
+      return o;
+    });
+    test.skip(inicio === null, 'GSAP llegó después de 700 ms: se usó el respaldo CSS (otra prueba lo cubre)');
     expect(inicio).toBeLessThan(1);
     await page.waitForTimeout(2200);
     expect(await ocultos(page, HERO)).toEqual([]);

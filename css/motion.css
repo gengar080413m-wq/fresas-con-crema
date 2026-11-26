@@ -5,15 +5,20 @@
    y todo se desactiva con prefers-reduced-motion.
    ========================================================================== */
 
-/* Estado inicial: SOLO el hero y SOLO mientras se espera a GSAP.
-   - «anim-pending» lo pone el <head> y dura como máximo 1.2 s: si GSAP no
-     arrancó, el temporizador la quita y todo se ve (ver index.html).
-   - El resto de la página nunca se oculta desde CSS: GSAP oculta cada bloque
-     justo antes de animarlo, y solo si todavía está fuera de la pantalla.
-   - Sin JS, con ?static o con reduced motion, nada se oculta. */
+/* Estado inicial del hero (Taste · motion.md, «The hero's entrance»).
+   - «anim-pending» lo pone el <head> y dura como máximo 700 ms.
+   - Mientras espera, SOLO las palabras esperan (opacidad 0). El arte nunca se
+     oculta ni se funde: está visible desde el primer fotograma, a escala .98.
+   - Si GSAP llega a tiempo, toma estos mismos valores como punto de partida
+     (sin salto). Si no, «anim-off»: las palabras aparecen en 400 ms y el arte
+     se asienta a escala 1 en 900 ms, solo con CSS.
+   - El resto de la página nunca se oculta desde CSS.
+   - Sin JS, con ?static o con reduced motion, nada se oculta ni se mueve. */
 @media (prefers-reduced-motion: no-preference) {
-  .anim-pending [data-enter],
-  .anim-pending .hero__art > * { visibility: hidden; }
+  .anim-pending [data-enter] { opacity: 0; }
+  .anim-pending .hero__art { transform: scale(0.98); }
+  .anim-off [data-enter] { transition: opacity 400ms var(--ease-enter); }
+  .anim-off .hero__art { transition: transform 900ms var(--ease-enter); }
 }
 
 /* Marquesina de la cinta: bucle continuo y lineal (velocidad constante).

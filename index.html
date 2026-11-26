@@ -9,17 +9,23 @@
   <!-- Favicon pendiente: el diseño no incluye uno. -->
   <link rel="icon" href="data:,">
 
-  <!-- Animación con respaldo: el hero solo se oculta mientras se espera a GSAP
-       («anim-pending»). Si GSAP no empezó en 1.2 s, el temporizador lo muestra
-       todo («anim-off») y la entrada se omite. ?static lo desactiva (pruebas). -->
+  <!-- Entrada con respaldo (Taste · motion.md): solo las palabras del hero
+       esperan a GSAP («anim-pending»); el arte se ve desde el primer fotograma.
+       Los 700 ms se cuentan desde el primer fotograma pintado (requestAnimationFrame
+       corre justo antes de pintar, ya con el CSS cargado), no desde que empieza la
+       descarga. Si GSAP no empezó en ese tiempo, «anim-off»: el CSS muestra las
+       palabras en 400 ms. ?static lo desactiva (pruebas). -->
   <script>
     (function (root) {
       if (/[?&]static\b/.test(location.search)) return;
       root.classList.add('js', 'anim-pending');
-      window.__fccAnimTimeout = setTimeout(function () {
-        root.classList.remove('anim-pending');
-        root.classList.add('anim-off');
-      }, 1200);
+      requestAnimationFrame(function () {
+        window.__fccAnimTimeout = setTimeout(function () {
+          if (window.__fccAnimStarted) return;   // GSAP ya tomó el control
+          root.classList.remove('anim-pending');
+          root.classList.add('anim-off');
+        }, 700);
+      });
     })(document.documentElement);
   </script>
 

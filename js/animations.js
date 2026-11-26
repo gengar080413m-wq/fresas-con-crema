@@ -2,17 +2,17 @@
    Fresas con Crema · animaciones (GSAP 3.15.1 + ScrollTrigger, servidos
    localmente desde vendor/gsap/)
 
-   Decisiones (Emil Kowalski · animations.dev y skill gsap):
-   - Página de marketing: la entrada del hero puede ser más larga (≈1.4 s en
-     total), pero el CTA aparece antes de 1 s y nunca bloquea la acción.
-   - Entradas con ease-out (expo/power3); nada empieza en scale(0).
+   Decisiones (Taste · motion.md, Emil Kowalski · animations.dev, skill gsap):
+   - Entrada del hero ≈1.1 s, una sola curva sin rebote (power4.out); nada
+     empieza en scale(0); el arte del hero nunca se oculta.
+   - Parallax: solo en tres capas decorativas del hero (fase 3, etapa 1).
    - Solo transform y opacity: sin saltos de layout.
    - Todo dentro de gsap.matchMedia: con reduced motion se muestra el estado
      final, sin movimiento.
 
    Mejora progresiva (auditoría #1):
-   - El contenido es visible por defecto. Solo el hero espera a GSAP, y como
-     máximo 1.2 s (temporizador en el <head>).
+   - El contenido es visible por defecto. Solo las palabras del hero esperan a
+     GSAP, y como máximo 700 ms (temporizador en el <head>).
    - Si GSAP llega a tiempo («anim-pending»), se hace la entrada del hero.
      Si llega tarde («anim-off»), la entrada se omite: nunca se vuelve a
      ocultar algo que la persona ya está viendo.
@@ -25,8 +25,9 @@
   const root = document.documentElement;
   if (!root.classList.contains('js')) return;            // ?static o sin JS
 
-  // ¿Llegamos antes del límite de 1.2 s? Decidirlo ANTES de cancelar el temporizador.
+  // ¿Llegamos antes del límite de 700 ms? Decidirlo ANTES de cancelar el temporizador.
   const aTiempo = root.classList.contains('anim-pending');
+  window.__fccAnimStarted = true;          // el temporizador del <head> ya no actuará
   clearTimeout(window.__fccAnimTimeout);
 
   const mostrarTodo = () => { root.classList.remove('anim-pending'); root.classList.add('anim-off'); };
@@ -50,24 +51,57 @@
 
     if (reduce) { mostrarTodo(); return; }                // estado final, sin movimiento
 
-    /* --- Hero: entrada coreografiada (solo si GSAP llegó a tiempo) ---------- */
+    /* --- Hero: entrada (Taste · motion.md, «The hero's entrance») ----------
+       Una sola curva: 'power4.out' = cubic-bezier(.22,1,.36,1) de --ease-enter.
+       0.00 s  eyebrow y 1.ª palabra suben (700 ms; las líneas, a 80 ms)
+       0.24 s  sale la última palabra (máximo 240 ms entre la primera y la última)
+       0.50 s  bajada y botones suben 12 px (520 ms, 60 ms entre ellos)
+       0.00 s  el arte, como un solo bloque, se asienta de .98 a 1 (900 ms)
+       ≈1.14 s  todo quieto. El arte nunca se oculta: el vaso se ve desde el
+       primer fotograma (también es la imagen LCP).                            */
     if (aTiempo && !entradaHecha) {
       entradaHecha = true;
-      // Los .from() se aplican al crearse (immediateRender): ocultan cada pieza
-      // en el mismo fotograma en que se quita «anim-pending». Sin parpadeo.
-      gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.1 } })
-        .from('.hero__eyebrow', { y: 12, autoAlpha: 0, duration: 0.7 }, 0)
-        .from('.hero__title .line > span', { yPercent: 105, stagger: 0.08, duration: 1 }, 0.05)
-        .from('.hero__halo', { scale: 0.92, autoAlpha: 0, transformOrigin: '50% 50%', duration: 1.2 }, 0.1)
-        .from('.hero__orbita', { rotation: -10, autoAlpha: 0, transformOrigin: '50% 50%', duration: 1.4 }, 0.15)
-        .from('.hero__producto', { y: compact ? 30 : 48, autoAlpha: 0, duration: 1.2 }, 0.2)
-        .from('.hero__lead', { y: 16, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, 0.45)
-        .from('.hero__actions', { y: 16, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, 0.55)
-        .from('.sello', { scale: 0.6, rotation: -20, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.75)
-        .from('.hero__destello', { scale: 0.5, rotation: -45, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, 0.8)
-        .from('.hero__nota-producto', { autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, 0.95);
+      const acciones = document.querySelectorAll('.hero__actions > *');
+      // .btn tiene «transition: transform» (hover y press): durante la entrada se
+      // apaga, o la transición CSS retrasa cada fotograma de GSAP y el botón
+      // termina 12 px abajo. clearProps:'all' la devuelve al terminar, y deja
+      // cada pieza sin estilos en línea (si no, anularían el :hover y el :active).
+      gsap.set(acciones, { transition: 'none' });
+      // Todo con fromTo y valor final explícito: el CSS de espera deja opacidad 0,
+      // y un .from() tomaría ese 0 como destino.
+      gsap.timeline({ defaults: { ease: 'power4.out' } })
+        // Cada palabra empieza entera bajo su máscara (.line, overflow: clip)
+        .set('.hero__title', { opacity: 1 }, 0)
+        .fromTo('.hero__title .line > span', { yPercent: 130 }, { yPercent: 0, duration: 0.7, stagger: 0.08, clearProps: 'all' }, 0)
+        .fromTo('.hero__eyebrow', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, clearProps: 'all' }, 0)
+        .fromTo('.hero__lead', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.52, clearProps: 'all' }, 0.5)
+        .set('.hero__actions', { opacity: 1 }, 0)
+        .fromTo(acciones, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.52, stagger: 0.06, clearProps: 'all' }, 0.56)
+        // El arte parte de la misma escala que dejó el CSS (.98): sin salto
+        .fromTo('.hero__art', { scale: 0.98 }, { scale: 1, duration: 0.9, clearProps: 'all' }, 0)
+        // Al final, el h1 y el contenedor de botones también quedan sin estilos en línea
+        .set(['.hero__title', '.hero__actions'], { clearProps: 'opacity' });
     }
     root.classList.remove('anim-pending');
+
+    /* --- Hero: parallax sutil (un único ScrollTrigger) -----------------------
+       Solo tres capas decorativas; el vaso, el sello, el texto, los botones y
+       la onda no se mueven. Profundidad: el plano más lejano es el que más se
+       queda atrás al hacer scroll (y positivo); el cercano va un poco por
+       delante (y negativo). Solo transform: sin CLS. En compacto, al 40 %.   */
+    const k = compact ? 0.4 : 1;
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        // Desde el scroll 0 (el hero ya está a la vista bajo la navegación)
+        // hasta que su borde inferior sale por arriba.
+        trigger: '.hero', start: 0, end: 'bottom top',
+        scrub: 0.6, invalidateOnRefresh: true,
+      },
+    })
+      .to('.hero__halo', { y: 45 * k }, 0)        // lejano
+      .to('.hero__orbita', { y: 30 * k }, 0)      // intermedio
+      .to('.hero__destello', { y: -20 * k }, 0);  // cercano
 
     /* --- Apariciones al hacer scroll (solo bloques aún no vistos) ------------ */
     const aparecer = (targets, trigger, extra = {}) => {
