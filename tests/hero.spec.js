@@ -1,5 +1,6 @@
 // Fase 3 · Etapa 1: entrada del hero y parallax sutil.
 import { test, expect } from '@playwright/test';
+import { capturarEntrada } from './captura-entrada.js';
 
 const solo = (nombres) => ({}, info) => test.skip(!nombres.includes(info.project.name), 'no aplica a este ancho');
 const GSAP = /vendor\/gsap\//;
@@ -40,21 +41,22 @@ test.describe('Entrada del hero', () => {
   });
 
   test('cada palabra empieza entera bajo su máscara y termina en su sitio', async ({ page }) => {
+    await capturarEntrada(page);
     await page.goto('/', { waitUntil: 'commit' });
     await page.waitForFunction(() => window.__fccAnimStarted);
     // Se congela la línea de tiempo en su segundo 0 para medir el estado inicial real
     const tapadas = await page.evaluate(() => {
-      const tl = gsap.getTweensOf('.hero__title .line > span')[0]?.parent;
+      const tl = (window.__tlEntrada && !window.__tlEntrada.scrollTrigger ? window.__tlEntrada : null);
       if (!tl) return null;
       tl.pause(0);
       const ok = [...document.querySelectorAll('.hero__title .line')].every((l) => {
         const a = l.getBoundingClientRect(), w = l.firstElementChild.getBoundingClientRect();
         return w.top >= a.bottom - 1;           // la palabra arranca entera por debajo de su línea
       });
-      tl.play();
+      tl.progress(1);                           // estado final (también si GSAP ya la había descartado)
       return ok;
     });
-    test.skip(tapadas === null, 'GSAP llegó tarde: se usó el respaldo CSS (cubierto en otra prueba)');
+    test.skip(tapadas === null, 'GSAP llegó después de 700 ms: se usó el respaldo CSS (cubierto en otra prueba)');
     expect(tapadas).toBe(true);
     await page.waitForTimeout(1500);
     const finales = await page.$$eval('.hero__title .line > span', (ws) => ws.map((w) => getComputedStyle(w).transform));
@@ -62,15 +64,16 @@ test.describe('Entrada del hero', () => {
   });
 
   test('una sola curva sin rebote y duración ≈ 1.1 s', async ({ page }) => {
+    await capturarEntrada(page);
     await page.goto('/', { waitUntil: 'commit' });
     await page.waitForFunction(() => window.__fccAnimStarted);
     const info = await page.evaluate(() => {
-      const tl = gsap.getTweensOf('.hero__lead')[0]?.parent;
+      const tl = (window.__tlEntrada && !window.__tlEntrada.scrollTrigger ? window.__tlEntrada : null);
       if (!tl) return null;
       const eases = new Set(tl.getChildren(false, true, false).map((t) => t.vars.ease || tl.vars.defaults.ease));
       return { dur: tl.duration(), eases: [...eases] };
     });
-    test.skip(!info, 'GSAP llegó tarde: se usó el respaldo CSS');
+    test.skip(!info, 'GSAP llegó después de 700 ms: se usó el respaldo CSS');
     expect(info.eases).toEqual(['power4.out']);
     expect(info.dur).toBeGreaterThan(1.0);
     expect(info.dur).toBeLessThanOrEqual(1.2);

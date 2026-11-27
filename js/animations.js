@@ -103,25 +103,24 @@
       .to('.hero__orbita', { y: 30 * k }, 0)      // intermedio
       .to('.hero__destello', { y: -20 * k }, 0);  // cercano
 
-    /* --- Apariciones al hacer scroll (solo bloques aún no vistos) ------------ */
-    const aparecer = (targets, trigger, extra = {}) => {
+    /* --- Presupuesto de scroll (fase 3, etapa 2) ------------------------------
+       Taste · motion.md: «Scrolling moves nothing but the dealt moment. No card,
+       row or tile ever fades, rises or staggers in». Sabores y Pasos ya NO tienen
+       apariciones: sus títulos, tarjetas y pasos están visibles y quietos desde el
+       primer fotograma, exactamente como en Figma.
+       Quedan, solo hasta la etapa 3, las apariciones de Esencia y Cierre: esas dos
+       secciones recibirán los dos «momentos» que las sustituyen.               */
+    const aparecer = (targets, trigger) => {
       if (!fueraDePantalla(trigger)) return;              // ya visible: no tocar
       gsap.fromTo(targets,
         { y: 24, autoAlpha: 0 },
         { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: 0.08,
-          scrollTrigger: { trigger, start: 'top 85%', once: true }, ...extra });
+          scrollTrigger: { trigger, start: 'top 85%', once: true } });
     };
 
-    gsap.utils.toArray('main > section:not(.hero)').forEach((sec) => {
+    gsap.utils.toArray('.esencia, .cierre').forEach((sec) => {
       const txt = sec.querySelectorAll('[data-reveal]');
       if (txt.length) aparecer(txt, sec);
-    });
-
-    // Tarjetas: en desktop entran juntas con escalonado; en compacto, una a una
-    gsap.utils.toArray('.sabores__lista, .pasos__lista').forEach((lista) => {
-      const items = lista.querySelectorAll('[data-reveal-card]');
-      if (compact) items.forEach((it) => aparecer(it, it, { y: 32 }));
-      else aparecer(items, lista, { y: 32, stagger: 0.1 });
     });
 
     // Foto de Esencia: ligero acercamiento (la imagen, no el marco)
@@ -143,7 +142,9 @@
     }
   });
 
-  // Fuentes e imágenes cambian alturas: recalcular posiciones de los triggers
+  // Las fuentes terminan DESPUÉS de «load» (medido: load 1672 ms, fuentes 1705 ms)
+  // y cambian alturas: un único recálculo cuando están listas (skill gsap).
+  // No se añade un listener de «load»: ScrollTrigger ya recalcula solo en ese
+  // evento, y el nuestro lo repetía en el mismo milisegundo.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
