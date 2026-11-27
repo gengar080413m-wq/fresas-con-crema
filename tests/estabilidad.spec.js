@@ -67,7 +67,7 @@ test.describe('#1 Carga de GSAP', () => {
     expect(await ocultos(page, HERO)).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
-    expect(await ocultos(page, '[data-reveal], [data-reveal-card]')).toEqual([]);
+    expect(await ocultos(page, 'main :is(h2, h3, p, li, figure)')).toEqual([]);
     expect(errores).toEqual([]);
   });
 
@@ -95,7 +95,7 @@ test.describe('#1 Carga de GSAP', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/');
-    expect(await ocultos(page, `${HERO}, [data-reveal], [data-reveal-card]`)).toEqual([]);
+    expect(await ocultos(page, `${HERO}, main :is(h2, h3, p, li, figure)`)).toEqual([]);
     await expect(page.locator('.cinta__control')).toBeHidden();
     await ctx.close();
   });

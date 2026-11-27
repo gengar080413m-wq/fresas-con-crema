@@ -1,7 +1,7 @@
 // Etapa 5 · Movimiento: entrada, scroll, reduced motion y tolerancia a fallos.
 import { test, expect } from '@playwright/test';
 
-const ANIMADOS = '[data-enter], [data-reveal], [data-reveal-card], .hero__art > *';
+const ANIMADOS = '[data-enter], .hero__art > *, main :is(h2, h3, p, li, figure)';
 const solo = (nombres) => ({}, info) => test.skip(!nombres.includes(info.project.name), 'no aplica a este ancho');
 
 const todosVisibles = (page) => page.$$eval(ANIMADOS, (els) => els

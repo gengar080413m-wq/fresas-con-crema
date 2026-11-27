@@ -31,7 +31,7 @@
     font-size: 14px;
     line-height: 20px;
   }
-  .nav__links a { padding-block: 12px; margin-block: -12px; }   /* área táctil 44px */
+  .nav__links a { padding-block: 12px; margin-block: -12px; --m-link-pad: 12px; }   /* área táctil 44px; subrayado a 4 px del texto */
 
   /* --- Hero ------------------------------------------------------------ */
   .hero__stage { height: auto; padding-bottom: 28px; }
@@ -192,6 +192,7 @@
   .footer__col ul { margin-top: 8px; }
   .footer__col li { font-size: 15px; line-height: 1.4; }
   .footer__col a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__col--explora a { --m-link-pad: -11.5px; }   /* texto centrado en 44 px: subrayado a 4 px del texto */
   .footer__base { grid-template-columns: 1fr; row-gap: 8px; margin-top: 0; padding-top: 20px; font-size: 11px; line-height: 1.45; }
 }
 

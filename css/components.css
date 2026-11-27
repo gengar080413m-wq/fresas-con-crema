@@ -8,7 +8,7 @@
 .btn__arrow {
   display: inline-block;
   margin-left: calc(var(--sp, 3) * 0.24em);
-  transition: transform var(--dur-ui) var(--ease-out);
+  transition: transform var(--m-out) var(--ease-out);
 }
 
 .btn {
@@ -24,12 +24,14 @@
   font-size: max(14px, calc(15 * var(--u)));
   line-height: 1;
   white-space: nowrap;
+  /* Taste · motion.md (Button): 150 ms al entrar, 120 ms al salir, 90 ms al pulsar */
   transition:
-    background-color var(--dur-micro) ease,
-    color var(--dur-micro) ease,
-    transform var(--dur-micro) var(--ease-out);
+    background-color var(--m-out) ease,
+    color var(--m-out) ease,
+    transform var(--m-out) var(--ease-out);
 }
-.btn:active { transform: scale(0.97); }
+/* Press: 1 px por debajo del reposo y escala .985 (Taste; Emil: respuesta inmediata) */
+.btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
 
 .btn--fresa { background: var(--fresa); color: var(--crema); }
 .btn--crema { background: var(--crema); color: var(--cacao); }
@@ -54,17 +56,42 @@
   font-weight: 700;
   font-size: max(14px, calc(15 * var(--u)));
   line-height: calc(20 * var(--u));
-  transition: color var(--dur-micro) ease;
+  transition: color var(--m-out) ease;
 }
 
-/* Hover solo con puntero fino (en táctil el tap dispararía el hover) */
-@media (hover: hover) and (pointer: fine) {
-  .btn--fresa:hover { background: #b32f40; }
-  .btn--crema:hover { background: #ffffff; }
-  a:hover > .btn__arrow { transform: translate(2px, -2px); }
-  a[href^="#"]:not([href="#"]):hover > .btn__arrow { transform: translateY(2px); }
-  .link-underline:hover { color: #a82a3a; }
+/* Subrayado que se dibuja (Taste · motion.md, Link): 1 px, 4 px bajo la palabra,
+   entra de izquierda a derecha y sale hacia la derecha. Enlaces del menú, del
+   footer y «Consultar sabores disponibles» (en reposo, sin línea, como en Figma). */
+.m-link { position: relative; }
+.m-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(-4px - var(--m-link-pad, 0px));
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--m-out) var(--ease-out);
 }
+
+/* Estado activo: puntero fino al pasar, o foco de teclado (mismo estado, Taste).
+   En táctil no hay hover: el tap dispararía un estado pegado (Emil). */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
+  .btn--fresa:hover { background: var(--fresa-hover); }
+  .btn--crema:hover { background: var(--crema-hover); }
+  a:hover > .btn__arrow { transform: translate(2px, -2px); transition-duration: var(--m-in); }
+  a[href^="#"]:not([href="#"]):hover > .btn__arrow { transform: translateY(3px); }
+  .link-underline:hover { color: var(--fresa-hover); transition-duration: var(--m-in); }
+  a:hover .m-link::after, a.m-link:hover::after { transform: scaleX(1); transform-origin: left; transition-duration: var(--m-in); }
+  .btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
+}
+.btn--fresa:focus-visible { background: var(--fresa-hover); }
+.btn--crema:focus-visible { background: var(--crema-hover); }
+a:focus-visible > .btn__arrow { transform: translate(2px, -2px); }
+a[href^="#"]:not([href="#"]):focus-visible > .btn__arrow { transform: translateY(3px); }
+a:focus-visible .m-link::after, a.m-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
 /* Placeholders: misma apariencia, cursor neutro */
 a[aria-disabled="true"] { cursor: default; }

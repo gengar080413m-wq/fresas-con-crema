@@ -2,8 +2,8 @@
 // Taste · motion.md: «Scrolling moves nothing but the dealt moment».
 import { test, expect } from '@playwright/test';
 
-const QUIETOS = '.sabores [data-reveal], .sabores [data-reveal-card], .sabores__lista img, '
-  + '.pasos [data-reveal], .pasos [data-reveal-card]';
+const QUIETOS = '.sabores :is(h2, h3, p, li, figure, img), '
+  + '.pasos :is(h2, h3, p, li)';
 
 // ¿Algún elemento de Sabores o Pasos está oculto, transparente o desplazado?
 const alterados = (page) => page.$$eval(QUIETOS, (es) => es

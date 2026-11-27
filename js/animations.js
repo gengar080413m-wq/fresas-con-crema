@@ -16,8 +16,8 @@
    - Si GSAP llega a tiempo («anim-pending»), se hace la entrada del hero.
      Si llega tarde («anim-off»), la entrada se omite: nunca se vuelve a
      ocultar algo que la persona ya está viendo.
-   - Las apariciones al hacer scroll solo se preparan para bloques que siguen
-     fuera de la pantalla, así que también funcionan si GSAP llegó tarde.
+   - Al hacer scroll solo se mueven los dos momentos (Esencia y Cierre); el de
+     Esencia solo se prepara si la foto sigue fuera de pantalla.
    - Si GSAP no carga, no pasa nada: el contenido ya está visible.
    ========================================================================== */
 (() => {

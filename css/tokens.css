@@ -50,9 +50,14 @@
 
   /* --- Movimiento (Emil Kowalski · animations.dev) ------------------------- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);          /* ease-out-quint */
-  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); /* ease-in-out-cubic */
   --dur-micro: 150ms;
-  --dur-ui: 220ms;
+  /* Capa de hover y press (Taste · motion.md, Tokens) */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  /* Hover: el relleno avanza un 14 % hacia la tinta (Taste · Button) */
+  --fresa-hover: color-mix(in srgb, var(--fresa) 86%, var(--cacao-oscuro));
+  --crema-hover: color-mix(in srgb, var(--crema) 86%, var(--cacao-oscuro));
   /* Entrada del hero (Taste · motion.md): una sola curva sin rebote.
      En GSAP su equivalente es 'power4.out' (quintic ease-out). */
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);

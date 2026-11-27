@@ -88,8 +88,11 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cinta__pista { animation: none; }
-  .btn, .btn__arrow, .link-underline, .nav__links a, .footer__col a { transition: none; }
-  .btn:active { transform: none; }
+  /* Reduced motion (Taste): los colores cambian, nada se desplaza; el subrayado
+     aparece sin recorrido y el press se ve como un tono más profundo. */
+  .btn, .btn__arrow, .link-underline, .nav__links a, .footer__col a, .m-link::after { transition: none; }
+  .btn:hover, .btn:active, a:hover > .btn__arrow, a:focus-visible > .btn__arrow { transform: none; }
+  .btn--fresa:active { background: color-mix(in srgb, var(--fresa) 76%, var(--cacao-oscuro)); }
 }
 
 /* Momento · Esencia (Taste: picture-develops, film). Las variables las anima

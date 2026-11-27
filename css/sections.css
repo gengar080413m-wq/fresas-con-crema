@@ -43,7 +43,7 @@
   font-size: max(13px, calc(15 * var(--u)));
   line-height: calc(20 * var(--u));
 }
-.nav__links a { transition: color var(--dur-micro) ease; }
+.nav__links a { transition: color var(--m-out) ease; }
 @media (hover: hover) and (pointer: fine) { .nav__links a:hover { color: var(--fresa); } }
 .btn--nav {                                /* 3:22 · x = 1184, y = 31 */
   margin-left: auto;
@@ -495,7 +495,7 @@
   font-size: max(13px, calc(15 * var(--u)));
   line-height: calc(30 * var(--u));
 }
-.footer__col a { --sp: 2.25; transition: color var(--dur-micro) ease; }
+.footer__col a { --sp: 2.25; transition: color var(--m-out) ease; }
 @media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: var(--fresa); } }
 .footer__base {                            /* 3:98 divisor y = 207 */
   grid-column: 1 / -1;
