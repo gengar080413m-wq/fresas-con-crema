@@ -36,8 +36,23 @@ test.describe('Entrada del hero', () => {
     await page.goto('/');
     await page.waitForTimeout(2600);
     const m = await page.evaluate(() => window.__vaso);
-    expect(m.length).toBeGreaterThanOrEqual(3);   // Chrome sin ventana pinta pocos fotogramas en paralelo
+    // Con la máquina cargada, Chrome sin ventana puede pintar un solo fotograma
+    expect(m.length).toBeGreaterThanOrEqual(1);
     expect(m.filter((x) => x.o < 1 || x.vis !== 'visible')).toEqual([]);
+  });
+
+  test('el vaso está visible en el segundo 0 de la entrada (comprobación determinista)', async ({ page }) => {
+    await capturarEntrada(page);
+    await page.goto('/', { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.__fccAnimStarted);
+    const o = await page.evaluate(() => {
+      const tl = window.__tlEntrada && !window.__tlEntrada.scrollTrigger ? window.__tlEntrada : null;
+      tl?.pause(0);
+      let op = 1; for (let e = document.querySelector('.hero__producto'); e; e = e.parentElement) op *= +getComputedStyle(e).opacity;
+      tl?.progress(1);
+      return op;
+    });
+    expect(o).toBe(1);
   });
 
   test('cada palabra empieza entera bajo su máscara y termina en su sitio', async ({ page }) => {

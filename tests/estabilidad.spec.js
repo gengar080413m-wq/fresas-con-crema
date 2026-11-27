@@ -30,14 +30,26 @@ test.describe('#1 Carga de GSAP', () => {
   // temporizadores (medido: 0.95–2.3 s). El tiempo real queda anotado en la prueba.
   test('GSAP lento (3 s): el respaldo muestra el hero antes de que llegue GSAP y no vuelve a ocultarlo', async ({ page }, info) => {
     await page.route(GSAP, async (r) => { await new Promise((s) => setTimeout(s, 3000)); await r.continue(); });
-    await page.addInitScript(() => { requestAnimationFrame(() => { window.__fp = performance.now(); }); });
+    // La página anota, fotograma a fotograma, cuándo pasa a «anim-off» (respaldo)
+    // y cuándo llega GSAP: así no depende de cuándo mire la prueba.
+    await page.addInitScript(() => {
+      const t = window.__t = {};
+      const mirar = (n) => {
+        t.fp ??= n;
+        if (!t.off && document.documentElement.classList.contains('anim-off')) t.off = n;
+        if (!t.gsap && window.gsap) t.gsap = n;
+        if (!t.off || !t.gsap) requestAnimationFrame(mirar);
+      };
+      requestAnimationFrame(mirar);
+    });
     await page.goto('/', { waitUntil: 'commit' });
-    await page.waitForFunction(() => window.__fp);
     await page.waitForFunction((sel) => [...document.querySelectorAll(sel)]
-      .every((e) => { const c = getComputedStyle(e); return c.visibility === 'visible' && +c.opacity >= 0.99; }), HERO, { timeout: 4000 });
-    const r = await page.evaluate(() => ({ ms: Math.round(performance.now() - window.__fp), gsap: !!window.gsap }));
-    info.annotations.push({ type: 'respaldo', description: `palabras visibles ${r.ms} ms después del primer fotograma` });
-    expect(r.gsap, 'las palabras aparecieron gracias a GSAP, no al respaldo').toBe(false);
+      .every((e) => { const c = getComputedStyle(e); return c.visibility === 'visible' && +c.opacity >= 0.99; }), HERO, { timeout: 6000 });
+    await page.waitForFunction(() => window.__t.gsap, null, { timeout: 8000 });
+    const t = await page.evaluate(() => window.__t);
+    info.annotations.push({ type: 'respaldo', description: `respaldo a los ${Math.round(t.off - t.fp)} ms; GSAP a los ${Math.round(t.gsap - t.fp)} ms` });
+    expect(t.off, 'el respaldo no se activó').toBeTruthy();
+    expect(t.off, 'el respaldo debe activarse antes de que llegue GSAP').toBeLessThan(t.gsap);
     expect(await ocultos(page, HERO)).toEqual([]);
     await expect(page.locator('html')).toHaveClass(/anim-off/);
     // GSAP llega tarde: la entrada se omite y nada desaparece

@@ -103,42 +103,58 @@
       .to('.hero__orbita', { y: 30 * k }, 0)      // intermedio
       .to('.hero__destello', { y: -20 * k }, 0);  // cercano
 
-    /* --- Presupuesto de scroll (fase 3, etapa 2) ------------------------------
-       Taste · motion.md: «Scrolling moves nothing but the dealt moment. No card,
-       row or tile ever fades, rises or staggers in». Sabores y Pasos ya NO tienen
-       apariciones: sus títulos, tarjetas y pasos están visibles y quietos desde el
-       primer fotograma, exactamente como en Figma.
-       Quedan, solo hasta la etapa 3, las apariciones de Esencia y Cierre: esas dos
-       secciones recibirán los dos «momentos» que las sustituyen.               */
-    const aparecer = (targets, trigger) => {
-      if (!fueraDePantalla(trigger)) return;              // ya visible: no tocar
-      gsap.fromTo(targets,
-        { y: 24, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: 0.08,
-          scrollTrigger: { trigger, start: 'top 85%', once: true } });
-    };
+    /* --- Presupuesto de scroll (Taste · motion.md) ---------------------------
+       «Scrolling moves nothing but the dealt moment»: ninguna sección aparece al
+       hacer scroll. Solo se mueven los dos momentos de abajo, cada uno dentro de
+       su sección. Todo el texto está visible y en su sitio sin la animación.    */
 
-    gsap.utils.toArray('.esencia, .cierre').forEach((sec) => {
-      const txt = sec.querySelectorAll('[data-reveal]');
-      if (txt.length) aparecer(txt, sec);
-    });
-
-    // Foto de Esencia: ligero acercamiento (la imagen, no el marco)
-    const esencia = document.querySelector('.esencia');
-    if (fueraDePantalla(esencia)) {
-      gsap.from('.esencia__media img', {
-        scale: 1.06, duration: 1.4, ease: 'power3.out',
-        scrollTrigger: { trigger: esencia, start: 'top 80%', once: true },
-      });
+    /* --- Momento 1 · Esencia: la foto se revela (Taste: picture-develops, film)
+       Una vez, al entrar: copia gris y pálida → llegan las sombras (contraste) →
+       llega el color, mientras se asienta de un leve zoom. 1.6 s, una sola curva.
+       Solo la foto; el texto de la sección no se mueve. Solo se prepara si la foto
+       sigue fuera de pantalla (nunca se «apaga» algo que ya se ve).             */
+    const media = document.querySelector('.esencia__media');
+    if (media && fueraDePantalla(media)) {
+      gsap.set(media, { attr: { 'data-revela': '' }, '--dv-g': 1, '--dv-c': 0.55, '--dv-b': 1.22, '--dv-s': 1.04 });
+      gsap.timeline({
+        defaults: { ease: 'power4.out' },
+        scrollTrigger: { trigger: media, start: 'top 75%', once: true },
+        onComplete: () => { media.removeAttribute('data-revela'); gsap.set(media, { clearProps: '--dv-g,--dv-c,--dv-b,--dv-s' }); },
+      })
+        .to(media, { '--dv-c': 1, '--dv-b': 1, duration: 1.0 }, 0)   // primero las sombras
+        .to(media, { '--dv-g': 0, duration: 1.15 }, 0.45)            // después el color
+        .to(media, { '--dv-s': 1, duration: 1.6 }, 0);               // se asienta
     }
 
-    // Acento del cierre: el ✦ gira una vez al entrar
-    const cierre = document.querySelector('.cierre');
-    if (fueraDePantalla(cierre)) {
-      gsap.from('.cierre__destello', {
-        rotation: -90, scale: 0.6, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: cierre, start: 'top 75%', once: true },
-      });
+    /* --- Momento 2 · Cierre: las palabras se encienden (Taste: word-highlight)
+       Ligado al scroll (scrub) y reversible al subir. Termina antes de que el
+       borde superior de la sección llegue a 1/5 de la pantalla.
+       Contraste: crema sobre fresa llega a 4.59:1 como máximo, así que el tono
+       «apagado» no puede cumplir el 4.5:1 que pide Taste. El titular es texto
+       grande (84 px; 42 px en móvil), cuyo mínimo WCAG es 3:1: el tono apagado
+       es 75 % crema + 25 % fresa ≈ 3.2:1. Las palabras se envuelven en <span>
+       desde aquí, así que el HTML no cambia y, sin GSAP, el titular queda igual. */
+    const titulo = document.querySelector('.cierre__title');
+    if (titulo) {
+      if (!titulo.querySelector('.cierre__palabra')) {
+        for (const nodo of [...titulo.childNodes]) {
+          if (nodo.nodeType !== Node.TEXT_NODE) continue;          // conserva el <br>
+          const frag = document.createDocumentFragment();
+          for (const parte of nodo.textContent.split(/(\s+)/)) {
+            if (!parte) continue;
+            if (/^\s+$/.test(parte)) { frag.append(parte); continue; }
+            const w = document.createElement('span'); w.className = 'cierre__palabra'; w.textContent = parte; frag.append(w);
+          }
+          nodo.replaceWith(frag);
+        }
+      }
+      const css = getComputedStyle(document.documentElement);
+      const tinta = css.getPropertyValue('--crema').trim();
+      const tenue = gsap.utils.interpolate(tinta, css.getPropertyValue('--fresa').trim(), 0.25);
+      gsap.timeline({
+        scrollTrigger: { trigger: '.cierre', start: 'top 85%', end: 'top 20%', scrub: true },
+      }).fromTo(titulo.querySelectorAll('.cierre__palabra'),
+        { color: tenue }, { color: tinta, ease: 'none', duration: 1, stagger: 0.6 });
     }
   });
 

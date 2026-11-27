@@ -91,3 +91,10 @@
   .btn, .btn__arrow, .link-underline, .nav__links a, .footer__col a { transition: none; }
   .btn:active { transform: none; }
 }
+
+/* Momento · Esencia (Taste: picture-develops, film). Las variables las anima
+   js/animations.js solo durante el revelado; sin el atributo, la foto es la de Figma. */
+.esencia__media[data-revela] img {
+  filter: grayscale(var(--dv-g)) contrast(var(--dv-c)) brightness(var(--dv-b));
+  scale: var(--dv-s);
+}
